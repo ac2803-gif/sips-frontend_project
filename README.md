@@ -1,88 +1,99 @@
-# SIPS · The Cocktail Handbook
+# SIPS · 微醺手册
 
-[English](#english) · [简体中文](#简体中文)
+**The Cocktail Handbook** · [简体中文](#简体中文) · [English](#english) · [本地运行 / Setup](#setup) · [102 款像素插画总览](docs/images/all-102.png)
+
+今晚喝点什么？勾选家里的材料，或回答三个问题，从 102 款经典鸡尾酒中挑一杯。每款配方都有一张可以收集和分享的像素酒卡。
+
+Find a cocktail from what you have at home, or take a three-question taste quiz. Explore 102 illustrated recipes in Chinese and English.
+
+![SIPS 桌面首页，随机抽到龙舌兰日出，下方展示酒单、基酒筛选和搜索框](docs/images/home.png)
+
+## 简体中文
+
+### 从三道题到第一张酒卡
+
+打开 **今晚口味小测试**，依次选「苦甜浓郁」「金酒」「3 分钟快调」，就会得到一杯尼格罗尼。点「查看配方」，再点「解锁卡面」，这张编号 001 的酒卡就会收入图鉴。
+
+<p align="center">
+  <img src="docs/images/quiz.png" width="32%" alt="口味测试第一题，选择喜欢的风味">
+  <img src="docs/images/match.png" width="32%" alt="测试结果推荐尼格罗尼，可查看配方或换一杯">
+  <img src="docs/images/unlock.png" width="32%" alt="尼格罗尼酒卡已解锁，可分享或保存图片">
+</p>
+
+[查看配方界面](docs/images/recipe.png) · [查看尼格罗尼原图（1080 × 1350 PNG）](docs/images/negroni.png)
+
+### 用自己的酒柜选酒
+
+- **我的酒柜**　按分类或中英文搜索材料。勾选金酒、金巴利和甜味美思，再选「只看现在能调的配方」，就能找到尼格罗尼。点其他酒款的「还差」标签，可以看到缺哪些材料。
+- **探索配方**　浏览 20 款编辑之选，按基酒和风味筛选，或随机换一杯。同一轮抽选不重复。电脑上移动鼠标控制酒瓶，手机上按住酒瓶向右拖动倒酒。
+- **调制与故事**　按 1–8 杯换算用量，跟着分步教学调酒。轻点配方中的插画，翻到背面阅读这杯酒的故事。
+- **收藏图鉴**　按已解锁、未解锁或爱心收藏筛选。取消收藏会保留已解锁的酒卡。酒卡在浏览器中生成，支持系统分享，不支持文件分享的浏览器会下载 PNG。
+
+界面默认中文，点击右上角的 **EN / 中文** 切换语言。酒柜、收藏、解锁进度和语言偏好保存在当前浏览器，清除网站数据会重置这些记录。
 
 ## English
 
-A cocktail discovery and mixing guide built around your home bar. Cream and vintage green, pixel art and interactive pouring bring each recipe to life.
+### Collect your first card
 
-The website defaults to **Chinese**, with an **EN / 中文** switch. Card unlocks, favorites, ingredients and language preferences are saved locally.
+In **Tonight’s taste quiz**, choose **Bold & bittersweet → Gin → A quick 3 minutes**. Open the Negroni recipe and tap **Unlock card** to add No. 001 to your album. Save the [full-size PNG](docs/images/negroni.png) or share it through your device’s share sheet. Browsers without file sharing download the image instead.
 
-### Features
+![SIPS card album with 13 of 102 cards unlocked, locked silhouettes and favorite hearts](docs/images/album.png)
 
-- A three-question taste quiz ranks drinks by flavor, spirit and preparation time.
-- Open a recipe and choose **Unlock card** to collect its pixel illustration. Filter the album by unlock status or favorites. Removing a favorite keeps its card unlocked.
-- Save a 1080 × 1350 PNG or share it using the system share sheet. Browsers without file sharing download the image instead. All rendering happens locally.
-- 102 cocktails, 20 editor’s picks, and spirit / flavor filters.
-- Ingredient categories, Chinese / English search and recipe matching.
-- Random cocktail selection without repeats within a round.
-- Mouse-controlled bottle movement on desktop; drag right to pour on mobile.
-- Step-by-step recipes, quantities for 1–8 servings and saved favorites.
-- Missing ingredients unfold upward as yellow chips; flip the recipe’s illustration card to read its bilingual story.
+### Explore the handbook
 
-### Get started
+- **My bar** lets you search ingredients in either language. Add gin, Campari and sweet vermouth, then select **Only show drinks I can make** to find the Negroni. Open a missing-ingredient badge to see what else you need.
+- **Discover** includes 20 editor’s picks, spirit and flavor filters, and random draws without repeats in a round. Move the mouse to steer the bottle on desktop or drag it right to pour on mobile.
+- **Recipes** scale from 1 to 8 servings. Follow the steps one at a time or flip the illustration to read the story behind the drink.
+- **Card album** filters by unlock status or favorites. Removing a favorite keeps its card unlocked. [See all 102 pixel illustrations](docs/images/all-102.png).
 
-Requires **Node.js 22+**. Run in the folder containing `package.json`:
+The interface starts in Chinese. Select **EN** in the header for English. Ingredients, favorites, unlocks and language preferences stay in the current browser. Clearing site data resets them.
+
+## Setup
+
+在项目根目录使用 **Node.js 22+** 和 **npm**。无需后端服务或 API 密钥。
+
+Use **Node.js 22+** and **npm** in the project root. No backend or API keys are required.
 
 ```bash
 npm ci
 npm run dev
 ```
+
+打开终端显示的本地地址。若 Windows PowerShell 拦截 `npm`，可改用 `npm.cmd`。
 
 Open the local URL printed in the terminal. On Windows, use `npm.cmd` if PowerShell blocks `npm`.
 
 ### Checks
 
-```bash
-npm run build                  # Type check and production build
-npm test                       # Unit tests
-npx playwright install chromium
-npm run test:e2e                # Desktop and touch-browser tests
-```
+| 命令 / Command | 用途 / Purpose |
+| --- | --- |
+| `npm run build` | 类型检查并生成生产包 · Type-check and build for production |
+| `npm test` | 单元测试 · Run the Vitest suite |
+| `npx playwright install chromium` | 首次安装测试浏览器 · Install Chromium for Playwright |
+| `npm run test:e2e` | 桌面与触屏测试 · Run desktop and touch tests |
 
-If Chromium is already installed, you can skip the Playwright browser download and run `CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e` using its executable path.
+若已安装 Chromium，可跳过下载，指定本机的可执行文件路径。以下为 Linux 示例。
 
-**Built with:** React 19 · TypeScript · Vite · CSS · Lucide · Vitest · Playwright
-
-### Recipe sources
-
-The catalog covers a September 2025 snapshot of the 102-entry IBA list, using [matt-parish/iba-cocktails](https://github.com/matt-parish/iba-cocktails/tree/cb781316c6a9579648ba54360917b8a35ea975b2) and existing recipe variants from [teijo/iba-cocktails](https://github.com/teijo/iba-cocktails/tree/5f1e5dd4a2189adc3854a51d7b48640bd86e9f76). It has not been verified against the current official list. Source records and license notices are in [data/sources](data/sources/); each recipe links to its versioned source. The pixel art is drawn on a 64 × 64 canvas. The interactive pour uses SVG.
-
----
-
-## 简体中文
-
-SIPS · 微醺手册是一个围绕家庭酒柜设计的鸡尾酒探索与调制教学网站，以奶油白、复古绿、像素插画和倒酒互动呈现配方。
-
-网站**默认中文**，支持 **EN / 中文** 切换。解锁进度、收藏、酒柜材料和语言偏好保存在当前浏览器，清除网站数据会重置进度。
-
-### 核心功能
-
-- 今晚口味小测试共三题，先匹配风味，再按基酒偏好和调制时间推荐酒款。
-- 打开配方，点击「解锁卡面」收集像素酒卡。收藏图鉴可按解锁状态或爱心收藏筛选，取消收藏会保留已解锁的酒卡。
-- 酒卡在本机生成，可保存为 1080 × 1350 PNG 或通过系统分享。不支持文件分享时自动下载图片。
-- 102 款鸡尾酒、20 款编辑之选，支持基酒与风味筛选。
-- 材料分类、中英文搜索与酒柜配方匹配。
-- 随机推荐酒款，一轮内不重复。
-- 电脑端鼠标控制酒瓶，手机端向右拖动倾倒。
-- 分步教学、1–8 杯用量换算及本地收藏。
-- 缺失材料从标签上方向上展开；点击详情中的插画酒卡翻面阅读双语故事，关闭后翻回。
-
-### 本地运行
-
-安装 **Node.js 22+**，在包含 `package.json` 的文件夹中运行：
+If Chromium is already installed, skip the browser download and use its executable path. On Linux, the command might look like this.
 
 ```bash
-npm ci
-npm run dev
+CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e
 ```
 
-打开终端输出的本地地址。Windows PowerShell 如拦截 `npm`，可改用 `npm.cmd`。
+### 技术栈 / Stack
 
-构建与测试命令见上方 [Checks](#checks)。
+React 19 · TypeScript · Vite · CSS · Lucide · Vitest · Playwright
 
-**技术栈：**React 19 · TypeScript · Vite · CSS · Lucide · Vitest · Playwright
+- [像素插画 / Pixel art](src/pixel-art.ts) · 64 × 64 Canvas
+- [倒酒互动 / Interactive pouring](src/MixStudio.tsx) · SVG
+- [酒卡导出 / Card export](src/Collectible.tsx) · 1080 × 1350 PNG
 
-### 配方来源
+## 配方来源 / Recipe sources
 
-酒单覆盖 2025 年 9 月保存的 102 款 IBA 名单快照，采用 [matt-parish/iba-cocktails](https://github.com/matt-parish/iba-cocktails/tree/cb781316c6a9579648ba54360917b8a35ea975b2) 及原有 [teijo/iba-cocktails](https://github.com/teijo/iba-cocktails/tree/5f1e5dd4a2189adc3854a51d7b48640bd86e9f76) 配方版本，尚未与最新官方名单核验。来源记录和许可声明保存在 [data/sources](data/sources/)，每款配方均提供固定版本来源链接。像素插画由 64 × 64 的画布绘制，倒酒互动使用 SVG。
+酒单采用 2025 年 9 月的 IBA 名单快照，共 102 款，尚未与最新官方名单逐项核对。每款配方都附有对应版本的来源链接。
+
+The catalog uses a September 2025 snapshot of the 102-entry IBA list. It has not been verified against the latest official list. Each recipe links to its versioned source.
+
+- [matt-parish/iba-cocktails](https://github.com/matt-parish/iba-cocktails/tree/cb781316c6a9579648ba54360917b8a35ea975b2)
+- [teijo/iba-cocktails](https://github.com/teijo/iba-cocktails/tree/5f1e5dd4a2189adc3854a51d7b48640bd86e9f76)
+- [来源记录与许可 / Source records and licenses](data/sources/)
