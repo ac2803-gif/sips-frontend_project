@@ -5,6 +5,17 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 export type Language = 'zh' | 'en';
 export const translations: Record<string, string> = {
  ...catalogTranslations,
+ '今晚口味小测试':'Tonight’s taste quiz','关闭测试':'Close quiz','想尝哪种风味？':'What flavors sound good?',
+ '偏爱哪种基酒？':'A favorite spirit?', '想花多久调一杯？':'How much time do you have?',
+ '3 分钟快调':'A quick 3 minutes','5 分钟左右':'Around 5 minutes','慢慢调也行':'Take my time',
+ '今晚，试试这一杯':'Your drink for tonight','换一杯':'Another pick','上一题':'Previous question','再测一次':'Retake quiz',
+ '分享图片':'Share image','保存图片':'Save image','解锁卡面':'Unlock card','已解锁':'Unlocked','未解锁':'Locked',
+ '收藏图鉴':'Card album','新卡已收入图鉴':'New card collected','我的酒卡':'My cocktail card','关闭卡面':'Close card',
+ '分享失败，请保存图片后分享。':'Could not share. Save the image to share it manually.',
+ '在配方中解锁酒卡，点亮你的像素图鉴。':'Unlock a card in each recipe to fill your album.',
+ '全部酒卡':'All cards','只看收藏':'Favorites only','查看图鉴':'View album','探索酒单':'Cocktail collection',
+ '我的酒卡图鉴':'My card album','还没有解锁的酒卡':'No cards unlocked yet',
+ '打开任意配方，点击「解锁卡面」。':'Open a recipe and tap “Unlock card”.',
  '其他':'Other',
  '✓ 现在能调':'✓ Ready to mix',
  '还需要准备':'Still to gather',

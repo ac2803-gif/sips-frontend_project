@@ -4,6 +4,8 @@ import { cocktails, missingIngredients, type Cocktail } from './data';
 import { translate, useI18n } from './i18n';
 import { drawCocktail, pourGeometry, autoPourGeometry, recipeGarnish } from './mix-utils';
 import './mix-studio.css';
+import { DrinkArt } from './DrinkArt';
+import { cardNumber } from './pixel-art';
 import { usePourController } from './usePourController';
 
 function useMedia(query: string) {
@@ -49,7 +51,11 @@ function PourCanvas({ drink, desktop, onComplete }: { drink: Cocktail; desktop: 
   <div className={`mix-stage mix-stage--${phase} ${dragging?'is-dragging':''} ${desktop&&aiming&&!reduced?'is-aiming':''}`} ref={stageRef}
    onPointerMove={move} onPointerLeave={()=>{if(desktop){setAim({x:0,y:0});setAiming(false);}}} onPointerUp={controller.release} onPointerCancel={controller.release} onLostPointerCapture={event=>{if(event.target===event.currentTarget)controller.release(event)}}
    role="group" aria-label={`${drink.name} · ${t(desktop?'自动倒酒插画':'向右拖动酒瓶倾倒')}`} data-glass={drink.glass} data-cocktail={drink.id} data-phase={phase} data-progress={progress.toFixed(2)} data-tilt={tilt.toFixed(3)}>
-   <span className="mix-orbit mix-orbit-one" /><span className="mix-orbit mix-orbit-two" />
+   <div className="pixel-reveal" aria-hidden="true">
+    <DrinkArt drink={drink}/>
+   </div>
+   <i className="pixel-spark" aria-hidden="true"/><i className="pixel-spark" aria-hidden="true"/>
+   <i className="pixel-spark" aria-hidden="true"/><i className="pixel-spark" aria-hidden="true"/>
    <span className="mix-art-label">A LITTLE MIX. A LITTLE MAGIC.</span>
    <svg className="mix-art" viewBox="0 0 560 480">
     <defs>
@@ -122,16 +128,16 @@ export function MixStudio({ cabinet, onOpen, onManageBar }: { cabinet: string[];
  };
  const changeScope = (next: 'all'|'bar') => setScope(next);
  return <section className={`mix-studio ${desktop?'mix-studio--auto':'mix-studio--drag'}`} data-layout={desktop?'auto':'drag'} aria-label={t('随机调酒工作台')}>
-  <div className="mix-scope" role="group" aria-label={t('随机范围')}>
+  <div className="mix-top"><span className="mix-serial">NO. {drink?cardNumber(drink):'—'}</span><div className="mix-scope" role="group" aria-label={t('随机范围')}>
    <button type="button" className={scope==='all'?'selected':''} aria-pressed={scope==='all'} onClick={()=>changeScope('all')}>{t('全部酒款')}<span>{cocktails.length}</span></button>
    <button type="button" className={scope==='bar'?'selected':''} aria-pressed={scope==='bar'} onClick={()=>changeScope('bar')}>{t('酒柜能调')}<span>{ready.length}</span></button>
-  </div>
+  </div></div>
   {drink ? <PourCanvas key={canvasKey} drink={drink} desktop={desktop} onComplete={finish}/> : <div className="mix-empty"><Wine size={42} strokeWidth={1}/><h3>{t('酒柜还没有能调的酒')}</h3><p>{t('添加材料后，就能从可调配方中随机抽选。')}</p><button type="button" onClick={onManageBar}>{t('去整理酒柜')}<ArrowUpRight size={16}/></button></div>}
-  <div className={`mix-result ${finished?'mix-result--ready':'mix-result--mixing'}`} aria-live="polite" aria-atomic="true">
+  <div className="mix-bottom"><div className={`mix-result ${finished?'mix-result--ready':'mix-result--mixing'}`} aria-live="polite" aria-atomic="true">
    <div className="mix-result-copy" key={canvasKey}><span className="mix-result-label">{t('这一杯灵感')}</span><h3>{drink ? drink.name : t('等待你的第一杯')}</h3><p>{drink ? `${language==='zh'?`${drink.zh} · `:''}${t(drink.base)} · ${t(drink.flavor)}` : t('也可以切换到全部酒款')}</p></div>
    <button className="mix-recipe-link" type="button" onClick={()=>drink&&onOpen(drink)} disabled={!drink} aria-label={drink ? (language==='zh'?`查看${drink.zh}配方`:`View ${drink.name} recipe`) : t('查看配方')}>{t('看看怎么调')}<ChevronRight size={16}/></button>
   </div>
-  <button className="mix-random" type="button" onClick={randomize} disabled={!pool.length}><Shuffle size={17}/>{t(drawCount===0?'今晚喝什么':'换一杯灵感')}<ArrowUpRight size={16}/></button>
-  <p className="mix-footnote">{t(desktop?'移动鼠标，自由移动酒瓶；移出后展示成杯。':'换一杯，再亲手为它倾倒。')}</p>
+  <button className="mix-random" type="button" onClick={randomize} disabled={!pool.length}><Shuffle size={17}/>{t('换一杯')}</button>
+  </div><p className="mix-footnote">{t(desktop?'移动鼠标，自由移动酒瓶；移出后展示成杯。':'换一杯，再亲手为它倾倒。')}</p>
  </section>;
 }
